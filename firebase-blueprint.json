@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User fitness profile including goals, energy levels, and injury notes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "goals": { "type": "string" },
+        "currentEnergy": { "type": "integer", "description": "1-10 scale" },
+        "injuryNotes": { "type": "string" },
+        "streakCount": { "type": "integer" },
+        "lastActive": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email"]
+    },
+    "WorkoutLog": {
+      "title": "Workout Log",
+      "description": "A single logged exercise or session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "exercise": { "type": "string" },
+        "sets": { "type": "integer" },
+        "reps": { "type": "integer" },
+        "notes": { "type": "string" },
+        "rawInput": { "type": "string", "description": "The user's original text input" }
+      },
+      "required": ["userId", "timestamp", "exercise"]
+    },
+    "WorkoutPlan": {
+      "title": "Generated Workout Plan",
+      "description": "An adaptive workout plan generated for the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "instructions": { "type": "string" },
+              "sets": { "type": "integer" },
+              "reps": { "type": "string" }
+            }
+          }
+        },
+        "reasoning": { "type": "string", "description": "Why the AI suggested this specific plan" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Store individual user profiles"
+    },
+    "users/{userId}/logs/{logId}": {
+      "schema": "WorkoutLog",
+      "description": "Store workout history for a user"
+    },
+    "users/{userId}/plans/{planId}": {
+      "schema": "WorkoutPlan",
+      "description": "Store generated adaptive plans"
+    }
+  }
+}

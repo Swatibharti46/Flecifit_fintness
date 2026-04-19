@@ -1,0 +1,9 @@
+{
+  "name": "FlexiFit: Agentic AI Fitness",
+  "description": "An AI-powered fitness app that uses agentic orchestration to provide frictionless tracking, adaptive workouts, and personalized motivation.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": []
+}
